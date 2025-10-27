@@ -63,7 +63,7 @@ DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
         'NAME': 'fee',
-        'USER': 'root',
+        'USER': 'django',
         'PASSWORD': 'ArA123!@+',
         'HOST': 'localhost',
         'PORT': '3306',
