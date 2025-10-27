@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="card shadow-lg p-4 text-center">
+        <div class="text-danger">
+            <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" fill="currentColor" class="bi bi-x-circle-fill mb-3" viewBox="0 0 16 16">
+                <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0M4.646 4.646l6.708 6.708m0-6.708L4.646 11.354"/>
+            </svg>
+        </div>
+        <h2 class="mb-3">Payment Failed</h2>
+        <p class="lead">We couldn't process your payment. Please try again later.</p>
+        <a href="{% url 'fees_page' %}" class="btn btn-secondary">Retry Payment</a>
+    </div>
+</div>
+{% endblock %}

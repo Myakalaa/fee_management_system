@@ -1,0 +1,354 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Fee Management System</title>
+
+    <!-- Bootstrap CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Fonts for Poppins and Montserrat -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
+
+    <!-- AOS Library for Scroll Animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        /* Root variables for college-themed colors */
+        :root {
+            --primary-color: #5c16c5; /* Vibrant purple */
+            --secondary-color: #d400d4; /* Bright magenta */
+            --accent-color: #ffffff; /* White for card */
+            --text-color: #1a1a1a; /* Dark text for contrast */
+            --shadow-color: rgba(0, 0, 0, 0.2);
+            --hover-shadow: rgba(0, 0, 0, 0.3);
+            --button-glow: rgba(92, 22, 197, 0.5);
+            --transition: all 0.3s ease;
+        }
+
+        /* Global styles */
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            padding: 30px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            background-attachment: fixed;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Particle background container */
+        #particles-js {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        /* Center box with glassmorphism and AOS animation */
+        .center-box {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(15px);
+            padding: 4rem;
+            border-radius: 30px;
+            box-shadow: 0 15px 40px var(--shadow-color);
+            width: 100%;
+            max-width: 600px;
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .center-box:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 50px var(--hover-shadow);
+        }
+
+        .center-box h2 {
+            margin-bottom: 3.5rem;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            color: var(--text-color);
+            font-size: 2.8rem;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+        }
+
+        /* Animated gradient underline for h2 */
+        .center-box h2::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 5px;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            border-radius: 3px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: translateX(-50%) scale(1);
+                opacity: 0.8;
+            }
+            50% {
+                transform: translateX(-50%) scale(1.1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateX(-50%) scale(1);
+                opacity: 0.8;
+            }
+        }
+
+        /* Custom button styles with AOS animation */
+        .btn-custom {
+            width: 100%;
+            margin-bottom: 1.8rem;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            padding: 1.2rem;
+            border-radius: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: var(--transition);
+            border: none;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 6px 25px var(--button-glow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transform: perspective(500px);
+        }
+
+        .btn-custom:hover {
+            transform: translateY(-4px) perspective(500px) rotateX(5deg);
+            filter: brightness(1.25);
+            box-shadow: 0 10px 30px var(--hover-shadow);
+        }
+
+        .btn-custom:active {
+            transform: translateY(0) perspective(500px) rotateX(0deg);
+            box-shadow: 0 4px 15px var(--button-glow);
+        }
+
+        .btn-custom::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.6),
+                transparent
+            );
+            transition: 0.4s;
+        }
+
+        .btn-custom:hover::after {
+            left: 100%;
+        }
+
+        /* Button icons for college theme */
+        .btn-custom::before {
+            content: '';
+            display: inline-block;
+            width: 28px;
+            height: 28px;
+            margin-right: 12px;
+            background-size: contain;
+            background-repeat: no-repeat;
+        }
+
+        .btn-primary::before {
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 12a5 5 0 100-10 5 5 0 000 10zm0 2c-5.52 0-10 4.48-10 10v2h20v-2c0-5.52-4.48-10-10-10z" fill="white"/></svg>');
+        }
+
+        .btn-success::before {
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" fill="white"/></svg>');
+        }
+
+        .btn-dark::before {
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm0-4h-2V7h2v8z" fill="white"/></svg>');
+        }
+
+        /* Specific button color overrides */
+        .btn-primary {
+            background: linear-gradient(45deg, #5c16c5, #d400d4);
+            color: var(--accent-color);
+        }
+
+        .btn-success {
+            background: linear-gradient(45deg, #00b4db, #00e676);
+            color: var(--accent-color);
+        }
+
+        .btn-dark {
+            background: linear-gradient(45deg, #1f2a44, #4a5568);
+            color: var(--accent-color);
+        }
+
+        /* Footer styling */
+        .footer {
+            position: fixed;
+            bottom: 2.5rem;
+            width: 100%;
+            text-align: center;
+            color: var(--accent-color);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 500;
+            opacity: 0.95;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 5px var(--shadow-color);
+        }
+
+        /* Responsive design */
+        @media (max-width: 576px) {
+            .center-box {
+                padding: 3rem;
+                max-width: 95%;
+                border-radius: 20px;
+            }
+
+            .center-box h2 {
+                font-size: 2.2rem;
+            }
+
+            .btn-custom {
+                font-size: 1.1rem;
+                padding: 1rem;
+            }
+
+            .btn-custom::before {
+                width: 24px;
+                height: 24px;
+            }
+
+            .footer {
+                font-size: 0.95rem;
+                bottom: 2rem;
+            }
+        }
+
+        /* Accessibility improvements */
+        .btn-custom:focus {
+            outline: 4px solid var(--primary-color);
+            outline-offset: 5px;
+            box-shadow: 0 0 0 6px var(--button-glow);
+        }
+
+        /* High contrast mode */
+        @media (prefers-contrast: high) {
+            :root {
+                --text-color: #000000;
+                --accent-color: #ffffff;
+            }
+
+            .btn-custom {
+                border: 2px solid var(--text-color);
+            }
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Particle.js background -->
+    <div id="particles-js"></div>
+
+    <div class="center-box" data-aos="zoom-in-up" data-aos-duration="1200">
+        <h2 data-aos="fade-down" data-aos-duration="1000">College Fee Management System</h2>
+
+        <!-- Main menu buttons with AOS animations -->
+        <a href="{% url 'register' %}" class="btn btn-primary btn-custom" data-aos="fade-up" data-aos-delay="150" data-aos-duration="1000">Student Register</a>
+        <a href="{% url 'login_student' %}" class="btn btn-success btn-custom" data-aos="fade-up" data-aos-delay="300" data-aos-duration="1000">Student Login</a>
+        <a href="{% url 'admin_login' %}" class="btn btn-dark btn-custom" data-aos="fade-up" data-aos-delay="450" data-aos-duration="1000">Admin Login</a>
+
+        <!-- This block will be used by other templates -->
+        {% block content %}{% endblock %}
+    </div>
+
+    <div class="footer" data-aos="fade-up" data-aos-duration="1200">
+        © 2025 College Fee Management System
+    </div>
+
+    <!-- AOS JavaScript -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <!-- Particle.js -->
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            once: true,
+            offset: 120,
+        });
+
+        // Initialize Particle.js with college-themed particles
+        particlesJS('particles-js', {
+            particles: {
+                number: {
+                    value: 50,
+                    density: { enable: true, value_area: 800 }
+                },
+                shape: {
+                    type: ['image'],
+                    image: [
+                        { src: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 4h16v12H4V4zm2 2v8h12V6H6z" fill="rgba(255,255,255,0.3)"/></svg>', width: 20, height: 20 }, // Book
+                        { src: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2l10 7-10 7-10-7 10-7zm0 2.5L4.5 9.5 12 14.5l7.5-5L12 4.5z" fill="rgba(255,255,255,0.3)"/></svg>', width: 20, height: 20 }, // Cap
+                        { src: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5 3l3.5 12h2l3.5-12h2l-5 16H7L2 3h3z" fill="rgba(255,255,255,0.3)"/></svg>', width: 20, height: 20 } // Pencil
+                    ]
+                },
+                opacity: { value: 0.3, random: true },
+                size: { value: 20, random: true },
+                line_linked: { enable: false },
+                move: {
+                    enable: true,
+                    speed: 2,
+                    direction: 'none',
+                    random: true,
+                    straight: false,
+                    out_mode: 'out'
+                }
+            },
+            interactivity: {
+                events: {
+                    onhover: { enable: true, mode: 'repulse' },
+                    onclick: { enable: true, mode: 'push' }
+                },
+                modes: {
+                    repulse: { distance: 100, duration: 0.4 },
+                    push: { particles_nb: 4 }
+                }
+            },
+            retina_detect: true
+        });
+    </script>
+</body>
+</html>

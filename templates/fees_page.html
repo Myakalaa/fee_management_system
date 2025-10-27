@@ -1,0 +1,111 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Fee Page</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f9fafb; }
+        .card-header.bg-warning { background-color: #ffc107 !important; color: #212529; }
+        .btn-lg { padding: 0.75rem 1.5rem; font-size: 1.25rem; }
+    </style>
+</head>
+<body>
+<div class="container mt-5">
+    <div class="text-center mb-4"><h2>Student Fee Payment</h2></div>
+
+    <!-- Student Info -->
+    <div class="card mb-4">
+        <div class="card-header bg-primary text-white">Student Information</div>
+        <div class="card-body">
+            <p><strong>Name:</strong> {{ student.name }}</p>
+            <p><strong>Course:</strong> {{ student.course.name }}</p>
+            <p><strong>Year:</strong> {{ selected_year }}</p>
+            <p><strong>Semester:</strong> {{ selected_semester }}</p>
+        </div>
+    </div>
+
+    <!-- Year & Semester Selection Form -->
+    <div class="card mb-4">
+        <div class="card-header bg-info text-white">Select Year & Semester</div>
+        <div class="card-body">
+            <form method="get" action="{% url 'fees_page' %}">
+                <div class="row">
+                    <div class="col-md-6">
+                        <label class="form-label">Year</label>
+                        <select name="year" class="form-select">
+                            {% for y in year_list %}
+                                <option value="{{ y }}" {% if y == selected_year %}selected{% endif %}>Year {{ y }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Semester</label>
+                        <select name="semester" class="form-select">
+                            {% for s in semester_list %}
+                                <option value="{{ s }}" {% if s == selected_semester %}selected{% endif %}>Semester {{ s }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary mt-3">Load Fees</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Fee Breakdown -->
+    {% if fee_data %}
+    <div class="card mb-4">
+        <div class="card-header bg-warning">Fee Details</div>
+        <div class="card-body">
+            <table class="table table-bordered table-striped">
+                <thead>
+                    <tr><th>Subject</th><th>Fee (₹)</th></tr>
+                </thead>
+                <tbody>
+                    {% for fee in fee_data %}
+                    <tr>
+                        <td>{{ fee.subject.name }}</td>
+                        <td>{{ fee.amount }}</td>
+                    </tr>
+                    {% endfor %}
+                    <tr class="table-secondary">
+                        <th>Total Fee</th>
+                        <th>₹{{ total_fee }}</th>
+                    </tr>
+                </tbody>
+            </table>
+            <p><strong>Amount Paid:</strong> ₹{{ total_paid }}</p>
+            <p><strong>Due Amount:</strong> ₹{{ due }}</p>
+        </div>
+    </div>
+    {% else %}
+    <div class="alert alert-warning text-center">
+        No fee records found for Year {{ selected_year }} and Semester {{ selected_semester }}.
+    </div>
+    {% endif %}
+
+    <!-- Summary & Payment -->
+    <div class="card mb-4">
+        <div class="card-header bg-secondary text-white">Summary & Payment</div>
+        <div class="card-body">
+            <p><strong>Name:</strong> {{ student.name }}</p>
+            <p><strong>Course:</strong> {{ student.course.name }}</p>
+            <p><strong>Year:</strong> {{ selected_year }}</p>
+            <p><strong>Semester:</strong> {{ selected_semester }}</p>
+            <p><strong>Total Fee:</strong> ₹{{ total_fee }}</p>
+            <p><strong>Total Paid:</strong> ₹{{ total_paid }}</p>
+            <p><strong>Due:</strong> ₹{{ due }}</p>
+
+            <div class="text-center mt-4">
+                <a href="{% url 'initiate_payment' %}?year={{ selected_year }}&semester={{ selected_semester }}"
+                   class="btn btn-success btn-lg">Pay Now via Razorpay</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

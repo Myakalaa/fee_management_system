@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration - College Fee Management System</title>
+
+    <!-- Bootstrap CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body style="font-family: 'Poppins', sans-serif; background: linear-gradient(135deg, #5c16c5, #d400d4); min-height: 100vh; display: flex; justify-content: center; align-items: center; margin: 0; padding: 20px;">
+
+    <!-- Form Container -->
+    <div style="background: rgba(255,255,255,0.92); backdrop-filter: blur(15px); padding: 3rem; border-radius: 25px; box-shadow: 0 15px 40px rgba(0,0,0,0.2); width: 100%; max-width: 500px; text-align: center; border: 1px solid rgba(255,255,255,0.4);">
+        
+        <!-- Heading -->
+        <h4 style="margin-bottom: 2.5rem; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 2.2rem; background: linear-gradient(45deg, #5c16c5, #d400d4); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-transform: uppercase; position: relative;">
+            Student Registration
+        </h4>
+
+        <!-- Django Form -->
+        <form method="post" novalidate>
+            {% csrf_token %}
+
+            {% if form.errors %}
+            <div class="alert alert-danger">
+                Please correct the errors below
+            </div>
+            {% endif %}
+
+            <!-- Full Name -->
+            <div style="margin-bottom: 1.8rem; text-align: left;">
+                <label for="{{ form.name.id_for_label }}" style="font-weight: 600; color: #1a1a1a;">Full Name</label>
+                {{ form.name }}
+                <div style="font-size: 0.85rem; color: #555; margin-top: 0.3rem;">e.g., John Doe</div>
+                {% if form.name.errors %}
+                    <div style="color: #e63946; font-size: 0.85rem; margin-top: 0.5rem;">{{ form.name.errors }}</div>
+                {% endif %}
+            </div>
+
+            <!-- Roll Number -->
+            <div style="margin-bottom: 1.8rem; text-align: left;">
+                <label for="{{ form.roll_number.id_for_label }}" style="font-weight: 600; color: #1a1a1a;">Roll Number</label>
+                {{ form.roll_number }}
+                <div style="font-size: 0.85rem; color: #555; margin-top: 0.3rem;">e.g., CS2023001</div>
+                {% if form.roll_number.errors %}
+                    <div style="color: #e63946; font-size: 0.85rem; margin-top: 0.5rem;">{{ form.roll_number.errors }}</div>
+                {% endif %}
+            </div>
+
+            <!-- Email -->
+            <div style="margin-bottom: 1.8rem; text-align: left;">
+                <label for="{{ form.email.id_for_label }}" style="font-weight: 600; color: #1a1a1a;">Email Address</label>
+                {{ form.email }}
+                <div style="font-size: 0.85rem; color: #555; margin-top: 0.3rem;">e.g., student@university.com</div>
+                {% if form.email.errors %}
+                    <div style="color: #e63946; font-size: 0.85rem; margin-top: 0.5rem;">{{ form.email.errors }}</div>
+                {% endif %}
+            </div>
+
+            <!-- Phone -->
+            <div style="margin-bottom: 1.8rem; text-align: left;">
+                <label for="{{ form.phone.id_for_label }}" style="font-weight: 600; color: #1a1a1a;">Phone Number</label>
+                {{ form.phone }}
+                <div style="font-size: 0.85rem; color: #555; margin-top: 0.3rem;">e.g., +1234567890</div>
+                {% if form.phone.errors %}
+                    <div style="color: #e63946; font-size: 0.85rem; margin-top: 0.5rem;">{{ form.phone.errors }}</div>
+                {% endif %}
+            </div>
+
+            <!-- Academic Year -->
+            <div style="margin-bottom: 1.8rem; text-align: left;">
+                <label for="{{ form.year.id_for_label }}" style="font-weight: 600; color: #1a1a1a;">Academic Year</label>
+                {{ form.year }}
+                <div style="font-size: 0.85rem; color: #555; margin-top: 0.3rem;">Select your current year of study</div>
+                {% if form.year.errors %}
+                    <div style="color: #e63946; font-size: 0.85rem; margin-top: 0.5rem;">{{ form.year.errors }}</div>
+                {% endif %}
+            </div>
+
+            <!-- Password -->
+            <div style="margin-bottom: 1.8rem; text-align: left;">
+                <label for="{{ form.password.id_for_label }}" style="font-weight: 600; color: #1a1a1a;">Password</label>
+                {{ form.password }}
+                <div style="font-size: 0.85rem; color: #555; margin-top: 0.3rem;">Minimum 8 characters, include letters and numbers</div>
+                {% if form.password.errors %}
+                    <div style="color: #e63946; font-size: 0.85rem; margin-top: 0.5rem;">{{ form.password.errors }}</div>
+                {% endif %}
+            </div>
+
+            <!-- Course -->
+            <div style="margin-bottom: 1.8rem; text-align: left;">
+                <label for="{{ form.course.id_for_label }}" style="font-weight: 600; color: #1a1a1a;">Course of Study</label>
+                {{ form.course }}
+                <div style="font-size: 0.85rem; color: #555; margin-top: 0.3rem;">Select your enrolled course</div>
+                {% if form.course.errors %}
+                    <div style="color: #e63946; font-size: 0.85rem; margin-top: 0.5rem;">{{ form.course.errors }}</div>
+                {% endif %}
+            </div>
+
+            <!-- Submit Button -->
+            <div class="d-grid">
+                <button type="submit" style="width:100%; font-size:1.2rem; font-weight:600; padding:1rem; border-radius:12px; border:none; color:#fff; background: linear-gradient(45deg, #5c16c5, #d400d4);">
+                    Register
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Footer -->
+    <div style="text-align:center; color:#fff; margin-top:2rem;">
+       
+    </div>
+
+</body>
+</html>

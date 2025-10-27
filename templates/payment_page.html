@@ -1,0 +1,86 @@
+<!-- templates/payment_page.html -->
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Pay Fees</title>
+    <style>
+      body { font-family: Arial, sans-serif; padding: 20px; }
+      h2 { color: #333; }
+      button { padding: 10px 20px; font-size: 16px; cursor: pointer; }
+      button:disabled { background-color: #ccc; cursor: not-allowed; }
+    </style>
+  </head>
+  <body>
+    <h2>Pay Fees</h2>
+
+    {% if due <= 0 %}
+      <p style="color: green; font-weight: bold;">
+        All fees for this semester/year have already been paid. Payment not required.
+      </p>
+      <button disabled>Pay Now</button>
+    {% else %}
+      <p>Amount to pay: ₹{{ due }}</p>
+
+      <form id="razorpay_form" action="{{ callback_url }}" method="POST">
+        {% csrf_token %}
+        <input type="hidden" name="student_id" value="{{ student.id }}" />
+        <input type="hidden" name="amount" id="amount_input" value="{{ amount }}" /> <!-- paise -->
+        <input type="hidden" name="year" value="{{ year }}" />
+        <input type="hidden" name="semester" value="{{ semester }}" />
+      </form>
+
+      <button id="pay_btn">Pay Now</button>
+
+      <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+      <script>
+        document.getElementById("pay_btn").addEventListener("click", function (e) {
+          var options = {
+            "key": "{{ razorpay_key }}",
+            "amount": "{{ amount }}", // paise
+            "currency": "{{ currency }}",
+            "name": "Fee Payment",
+            "description": "Course: {{ student.course.name }}",
+            "order_id": "{{ order_id }}",
+            "handler": function (response) {
+              var form = document.getElementById("razorpay_form");
+
+              // Append Razorpay payment details
+              var fields = ['razorpay_payment_id', 'razorpay_order_id', 'razorpay_signature'];
+              fields.forEach(function(name) {
+                var input = document.createElement("input");
+                input.type = "hidden";
+                input.name = name;
+                input.value = response[name];
+                form.appendChild(input);
+              });
+
+              // Append posted amount in paise
+              var amtInput = document.createElement("input");
+              amtInput.type = "hidden"; 
+              amtInput.name = "amount"; 
+              amtInput.value = "{{ amount }}";
+              form.appendChild(amtInput);
+
+              form.submit();
+            },
+            "prefill": {
+              "name": "{{ student.name }}",
+              "email": "{{ student.email|default:'' }}"
+            },
+            "theme": {"color": "#3399cc"}
+          };
+
+          var rzp = new Razorpay(options);
+
+          rzp.on('payment.failed', function (response){
+            console.error("Payment failed:", response);
+            alert("Payment failed: " + (response.error && response.error.description || "Unknown error"));
+          });
+
+          rzp.open();
+        });
+      </script>
+    {% endif %}
+  </body>
+</html>

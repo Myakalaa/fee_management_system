@@ -1,0 +1,10 @@
+
+<div class="container mt-4">
+    <h4>Add Subject Fee</h4>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary">Add Fee</button>
+    </form>
+</div>
+
